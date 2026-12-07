@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI - Autonomous Cybersecurity Platform</title>
+    <script>
+        (function() {
+            try {
+                var theme = localStorage.getItem("cybershield_active_theme");
+                if (theme === "crimson" || theme === "emerald" || theme === "navy") {
+                    document.documentElement.setAttribute("data-theme", theme);
+                    document.documentElement.dataset.theme = theme;
+                } else {
+                    document.documentElement.setAttribute("data-theme", "navy");
+                    document.documentElement.dataset.theme = "navy";
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ffcc' stroke-width='2.5'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link rel="stylesheet" href="style.css?v=4.5">
+    <!-- Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sticky Glassmorphic Enterprise Navbar -->
+    <header class="saas-header sticky-header transparent-initial" id="saas-header">
+        <div class="header-container">
+            <!-- LEFT: Brand Logo -->
+            <div class="brand saas-brand">
+                <a href="#saas-hero" class="brand-link">
+                    <div class="shield-logo">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <div class="brand-text-group">
+                        <h2>CyberShield <span class="neon-text">AI</span></h2>
+                        <span class="enterprise-badge">v1.1.0</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- CENTER / DESKTOP: Navigation Menu -->
+            <nav class="saas-nav-menu" id="saas-nav-menu" aria-label="Main Navigation">
+                <a href="#saas-hero" class="saas-nav-link active">Home</a>
+                <a href="#hero-features" class="saas-nav-link">Platform</a>
+                
+                <!-- Solutions Dropdown -->
+                <div class="nav-dropdown" id="solutions-dropdown">
+                    <button class="saas-nav-link dropdown-toggle" id="solutions-toggle" aria-expanded="false" aria-haspopup="true">
+                        Solutions
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="dropdown-chevron"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="dropdown-menu" id="solutions-menu" role="menu" aria-labelledby="solutions-toggle">
+                        <a href="#app-workspace" class="dropdown-item" role="menuitem" data-tab-target="phishing">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <div class="item-text">
+                                <strong>Threat Detection</strong>
+                                <span>Multi-agent cognitive risk audit</span>
+                            </div>
+                        </a>
+                        <a href="#app-workspace" class="dropdown-item" role="menuitem" data-tab-target="phishing">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <div class="item-text">
+                                <strong>Phishing Analysis</strong>
+                                <span>Linguistic & psychological guard</span>
+                            </div>
+                        </a>
+                        <a href="#app-workspace" class="dropdown-item" role="menuitem" data-tab-target="url">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                            <div class="item-text">
+                                <strong>URL Security</strong>
+                                <span>Zero-click passive reputation guard</span>
+                            </div>
+                        </a>
+                        <a href="#app-workspace" class="dropdown-item" role="menuitem" data-tab-target="awareness">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <div class="item-text">
+                                <strong>Cyber Awareness</strong>
+                                <span>Psychology tips & reflex quizzes</span>
+                            </div>
+                        </a>
+                        <a href="#sim-section" class="dropdown-item" role="menuitem">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                            <div class="item-text">
+                                <strong>Scam Simulation</strong>
+                                <span>Interactive AI training roleplays</span>
+                            </div>
+                        </a>
+                        <a href="#intel-section" class="dropdown-item" role="menuitem">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <div class="item-text">
+                                <strong>Threat Reports</strong>
+                                <span>Downloadable markdown security audit</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#sec-pledge" class="saas-nav-link" id="link-nav-sec">Security</a>
+                <a href="#resources-sec" class="saas-nav-link" id="link-nav-res">Resources</a>
+                <a href="#about-sec" class="saas-nav-link" id="link-nav-about">About</a>
+            </nav>
+
+            <!-- RIGHT: Actions & Auth States -->
+            <div class="header-actions">
+                <!-- Theme Switcher Pill -->
+                <div class="header-theme-pill" id="header-theme-pill">
+                    <button class="theme-pill-btn active" data-theme-val="navy" title="Navy Blue Theme">Navy</button>
+                    <button class="theme-pill-btn" data-theme-val="crimson" title="Crimson Red Theme">Crimson</button>
+                    <button class="theme-pill-btn" data-theme-val="emerald" title="Emerald Green Theme">Emerald</button>
+                </div>
+
+                <!-- Unauthenticated / Authenticated State Group -->
+                <div class="user-auth-area" id="user-auth-area">
+                    <!-- Unauthenticated Controls -->
+                    <div class="auth-btn-group unauth-group" id="unauth-group">
+                        <a href="/login" class="nav-auth-link" id="btn-nav-login">Login</a>
+                        <a href="/signup" class="nav-auth-link" id="btn-nav-signup">Sign Up</a>
+                        <a href="#app-workspace" class="saas-btn primary-glow btn-sm" id="btn-nav-getstarted">Get Started</a>
+                    </div>
+
+                    <!-- Authenticated Controls -->
+                    <div class="auth-btn-group auth-group hidden" id="auth-user-group">
+                        <a href="#app-workspace" class="saas-nav-link nav-auth-link" id="btn-nav-dash">Dashboard</a>
+                        <div class="profile-info-pill" id="profile-info-pill">
+                            <span class="user-avatar-circle" id="user-avatar-circle">U</span>
+                            <div class="profile-text">
+                                <span class="user-name-display" id="user-name-display">User</span>
+                                <span class="user-role" id="user-role-display">Student</span>
+                            </div>
+                        </div>
+                        <a href="#settings-section" class="saas-nav-link nav-auth-link" id="btn-nav-settings">System Theme</a>
+                        <button class="topbar-auth-btn logout" id="btn-topbar-logout" title="Sign Out">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Hamburger Toggle Button -->
+                <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Outer Wrapper -->
+    <div class="saas-page-wrapper">
+
+        <!-- REDESIGNED HERO SECTION -->
+        <section class="saas-hero-section enterprise-hero" id="saas-hero">
+            <div class="hero-split-container">
+                <!-- Left Column: Copy & Actions -->
+                <div class="hero-left-column">
+                    <div class="hero-eyebrow">
+                        <span class="pulse-dot"></span>
+                        <span>AI-Powered Cybersecurity</span>
+                    </div>
+
+                    <h1 class="hero-main-title">
+                        Understand Threats.<br>
+                        <span class="gradient-text">Stay One Step Ahead.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        CyberShield AI uses intelligent multi-agent analysis to help users identify phishing, malicious URLs, scams, and cybersecurity risks before they become real problems.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#app-workspace" class="saas-btn primary-glow btn-lg">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Get Started
+                        </a>
+                        <a href="#hero-features" class="saas-btn secondary-glass btn-lg">
+                            Explore CyberShield AI
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-proof">
+                        <div class="proof-item">
+                            <span class="proof-icon">⚡</span>
+                            <span>Multi-Agent Cognitive Engine</span>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-icon">🛡️</span>
+                            <span>Zero-Trust Privacy Guard</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive AI & Threat Protection Visual -->
+                <div class="hero-right-column">
+                    <div class="cyber-visual-stage" id="cyber-visual-stage">
+                        <!-- Orbiting Agent Node Chips -->
+                        <div class="agent-chip chip-coordinator float-anim-1">
+                            <span class="chip-dot"></span>
+                            <span>Coordinator Agent</span>
+                        </div>
+                        <div class="agent-chip chip-phishing float-anim-2">
+                            <span class="chip-dot red"></span>
+                            <span>Phishing Agent</span>
+                        </div>
+                        <div class="agent-chip chip-url float-anim-3">
+                            <span class="chip-dot blue"></span>
+                            <span>URL Security Guard</span>
+                        </div>
+                        <div class="agent-chip chip-awareness float-anim-4">
+                            <span class="chip-dot yellow"></span>
+                            <span>Cyber Awareness</span>
+                        </div>
+
+                        <!-- Central Shield Core Container -->
+                        <div class="central-shield-core">
+                            <div class="shield-pulse-ring"></div>
+                            <div class="shield-pulse-ring delay"></div>
+                            <div class="core-shield-emblem">
+                                <svg viewBox="0 0 24 24" width="64" height="64" stroke="var(--primary-neon)" stroke-width="2" fill="none" class="core-svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            </div>
+                            <div class="core-status-pill">
+                                <span class="pulse-dot"></span>
+                                <span>PROTECTION ACTIVE</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Terminal HUD Overlay -->
+                        <div class="hud-card-overlay float-anim-2">
+                            <div class="hud-header">
+                                <span class="hud-label">MULTI-AGENT SCANNER</span>
+                                <span class="hud-risk-status badge-success">READY</span>
+                            </div>
+                            <div class="hud-body">
+                                <div class="hud-metric-row">
+                                    <span>Active Architecture</span>
+                                    <strong>5 Agents + FastMCP</strong>
+                                </div>
+                                <div class="hud-bar-container">
+                                    <div class="hud-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT CYBERSHIELD AI DOES (SOLUTIONS PILLARS SECTION) -->
+        <section class="saas-editorial-solutions-section" id="solutions-section">
+            <div class="section-header">
+                <span class="section-subtitle">WHAT CYBERSHIELD AI DOES</span>
+                <h2 class="section-title">Comprehensive Multi-Agent Defense Capabilities</h2>
+                <p class="section-desc">Four specialized solution pillars engineered to detect, analyze, educate, and mitigate cybersecurity risks across every digital touchpoint.</p>
+            </div>
+
+            <div class="capability-cards-grid">
+                <!-- PILLAR 1 — Threat Detection & Analysis -->
+                <div class="capability-card card-phishing reveal-on-scroll" data-delay="1">
+                    <div class="card-light-sweep"></div>
+                    <div class="card-top-row">
+                        <div class="card-icon-box icon-phishing">
+                            <div class="scan-beam-line"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                        <span class="card-category-label">DETECTION & ANALYSIS</span>
+                    </div>
+
+                    <h3 class="card-title">Threat Detection & Analysis</h3>
+                    <p class="card-description">Analyze suspicious URLs, phishing attempts, smishing messages, and malicious indicators using intelligent AI agents to detect threats before they compromise your digital safety.</p>
+
+                    <div class="card-footer-row">
+                        <div class="agent-indicator-pill">
+                            <span class="agent-dot green"></span>
+                            <span>AI-Powered Scanning</span>
+                        </div>
+                        <a href="#app-workspace" class="card-action-link" data-tab-target="phishing">
+                            <span>Inspect Vector</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="action-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PILLAR 2 — Multi-Agent Intelligence -->
+                <div class="capability-card card-url reveal-on-scroll" data-delay="2">
+                    <div class="card-light-sweep"></div>
+                    <div class="card-top-row">
+                        <div class="card-icon-box icon-url">
+                            <div class="node-particle p1"></div>
+                            <div class="node-particle p2"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><line x1="10" y1="6.5" x2="14" y2="6.5"></line></svg>
+                        </div>
+                        <span class="card-category-label">MULTI-AGENT MESH</span>
+                    </div>
+
+                    <h3 class="card-title">Multi-Agent Intelligence</h3>
+                    <p class="card-description">Specialized AI agents work together through a coordinated multi-agent architecture to analyze different aspects of a security problem and produce a unified risk assessment.</p>
+
+                    <div class="card-footer-row">
+                        <div class="agent-indicator-pill">
+                            <span class="agent-dot blue"></span>
+                            <span>Coordinated Agent Mesh</span>
+                        </div>
+                        <a href="#hero-features" class="card-action-link">
+                            <span>Explore Agents</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="action-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PILLAR 3 — Security Education -->
+                <div class="capability-card card-intel reveal-on-scroll" data-delay="3">
+                    <div class="card-light-sweep"></div>
+                    <div class="card-top-row">
+                        <div class="card-icon-box icon-awareness">
+                            <div class="neural-node n1"></div>
+                            <div class="neural-node n2"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </div>
+                        <span class="card-category-label">EDUCATION & INSIGHTS</span>
+                    </div>
+
+                    <h3 class="card-title">Security Education</h3>
+                    <p class="card-description">Convert complex cybersecurity threats, technical vulnerability signals, and risk indicators into simple, plain-language explanations so users can recognize and avoid digital traps.</p>
+
+                    <div class="card-footer-row">
+                        <div class="agent-indicator-pill">
+                            <span class="agent-dot yellow"></span>
+                            <span>Plain-Language Guidance</span>
+                        </div>
+                        <a href="#app-workspace" class="card-action-link" data-tab-target="quiz">
+                            <span>Learn & Quiz</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="action-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PILLAR 4 — Risk Mitigation & Protection -->
+                <div class="capability-card card-awareness reveal-on-scroll" data-delay="4">
+                    <div class="card-light-sweep"></div>
+                    <div class="card-top-row">
+                        <div class="card-icon-box icon-intel">
+                            <div class="warning-pulse-ring"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </div>
+                        <span class="card-category-label">MITIGATION & PROTECTION</span>
+                    </div>
+
+                    <h3 class="card-title">Risk Mitigation & Protection</h3>
+                    <p class="card-description">Evaluate the severity of detected threats across a calibrated risk scale and provide immediate, actionable step-by-step guidance to reduce digital exposure and neutralize risk.</p>
+
+                    <div class="card-footer-row">
+                        <div class="agent-indicator-pill">
+                            <span class="agent-dot purple"></span>
+                            <span>Actionable Protection</span>
+                        </div>
+                        <a href="#app-workspace" class="card-action-link" data-tab-target="simulator">
+                            <span>Simulate Threat</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="action-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Reference-Inspired Trust Bar -->
+            <div class="solutions-trust-bar reveal-on-scroll">
+                <span class="trust-bar-item">Multi-Agent AI Mesh</span>
+                <span class="trust-bar-sep">|</span>
+                <span class="trust-bar-item">Zero-Click Passive Inspection</span>
+                <span class="trust-bar-sep">|</span>
+                <span class="trust-bar-item">Plain-Language Risk Audits</span>
+                <span class="trust-bar-sep">|</span>
+                <span class="trust-bar-item">Actionable Safety Scorecards</span>
+            </div>
+        </section>
+
+        <!-- PREMIER CYBERSHIELD AI PLATFORM SECTION -->
+        <section class="saas-bento-section platform-showcase-section" id="hero-features">
+            <!-- 40/60 Editorial Header Layout -->
+            <div class="platform-editorial-header">
+                <div class="platform-header-left">
+                    <span class="section-subtitle">PLATFORM CAPABILITIES</span>
+                    <h2 class="section-title">CyberShield AI Platform</h2>
+                    <p class="section-desc">Five specialized AI agents and an interactive training suite working together to detect phishing, inspect URLs, educate users, and generate audit reports.</p>
+                </div>
+                
+                <div class="platform-header-right">
+                    <div class="platform-visual-card reveal-on-scroll">
+                        <div class="pvc-top-row">
+                            <span class="pvc-badge">SYSTEM MESH TELEMETRY</span>
+                            <span class="pvc-status"><span class="status-dot-pulse green"></span> 5/5 AGENTS ACTIVE</span>
+                        </div>
+                        <div class="pvc-stats-grid">
+                            <div class="pvc-stat-item">
+                                <span class="pvc-val">5 Agents</span>
+                                <span class="pvc-label">Multi-Agent Core</span>
+                            </div>
+                            <div class="pvc-stat-item">
+                                <span class="pvc-val">FastMCP</span>
+                                <span class="pvc-label">Tool Protocol</span>
+                            </div>
+                            <div class="pvc-stat-item">
+                                <span class="pvc-val">FastAPI</span>
+                                <span class="pvc-label">Backend API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staggered 2-Column Grid -->
+            <div class="platform-staggered-grid">
+                <!-- Module 01: Coordinator Agent -->
+                <div class="platform-editorial-card card-stagger-1 reveal-on-scroll" data-delay="1" data-tab-target="phishing">
+                    <div class="card-num-badge">01</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-coord">
+                            <div class="merge-node-dot n1"></div>
+                            <div class="merge-node-dot n2"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><line x1="10" y1="6.5" x2="14" y2="6.5"></line><line x1="6.5" y1="10" x2="6.5" y2="14"></line></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse cyan"></span>
+                            <span>coordinator_agent.py</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">Coordinator Agent</h3>
+                    <p class="agent-card-desc">Central orchestrator that applies input guardrails, checks scan memory for repeating threats, triggers Human-in-the-Loop clearance for high-risk TLDs, and routes requests to specialist agents.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="phishing">
+                            <span>Explore module</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Module 02: Phishing Agent -->
+                <div class="platform-editorial-card card-stagger-2 reveal-on-scroll" data-delay="2" data-tab-target="phishing">
+                    <div class="card-num-badge">02</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-phishing">
+                            <div class="email-scan-beam"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse green"></span>
+                            <span>phishing_agent.py</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">Phishing Agent</h3>
+                    <p class="agent-card-desc">Analyzes suspicious emails, SMS messages, job scams, and social engineering texts via MCP threat pattern analysis to identify urgency, impersonation, and credential harvesting.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="phishing">
+                            <span>Explore module</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Module 03: URL Security Agent -->
+                <div class="platform-editorial-card card-stagger-1 reveal-on-scroll" data-delay="3" data-tab-target="url">
+                    <div class="card-num-badge">03</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-url">
+                            <div class="url-scan-path"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse blue"></span>
+                            <span>url_agent.py</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">URL Security Agent</h3>
+                    <p class="agent-card-desc">Passively audits links via MCP without visiting remote sites—checking suspicious TLDs, brand typosquatting, subdomain stacking, raw IP hosts, shorteners, and obfuscation.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="url">
+                            <span>Explore module</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Module 04: Awareness Agent -->
+                <div class="platform-editorial-card card-stagger-2 reveal-on-scroll" data-delay="4" data-tab-target="quiz">
+                    <div class="card-num-badge">04</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-awareness">
+                            <div class="transform-sparkle"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse yellow"></span>
+                            <span>awareness_agent.py</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">Cyber Awareness Agent</h3>
+                    <p class="agent-card-desc">Explains attacker psychology and cyber threats in plain language, offers defensive best practices, and generates interactive comprehension quizzes that track learning progress.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="quiz">
+                            <span>Explore module</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Module 05: Report Agent -->
+                <div class="platform-editorial-card card-stagger-1 reveal-on-scroll" data-delay="5" data-tab-target="phishing">
+                    <div class="card-num-badge">05</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-intel">
+                            <div class="intel-data-node d1"></div>
+                            <div class="intel-data-node d2"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse purple"></span>
+                            <span>report_agent.py</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">Report Agent</h3>
+                    <p class="agent-card-desc">Compiles scan risk scores, detected evidence, safety recommendations, and multi-agent execution traces into downloadable Markdown audit reports with UTC timestamps.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="phishing">
+                            <span>Explore module</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Module 06: Interactive Scam Simulator -->
+                <div class="platform-editorial-card card-stagger-2 reveal-on-scroll" data-delay="6" data-tab-target="simulator">
+                    <div class="card-num-badge">06</div>
+                    <div class="agent-card-header">
+                        <div class="agent-icon-box icon-scam">
+                            <div class="scam-ring-pulse"></div>
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        </div>
+                        <div class="agent-status-badge">
+                            <span class="status-dot-pulse crimson"></span>
+                            <span>Scam Simulator</span>
+                        </div>
+                    </div>
+
+                    <h3 class="agent-card-name">Interactive Scam Simulator</h3>
+                    <p class="agent-card-desc">Roleplays realistic smishing, fake job offer, credential harvesting, and bank fraud scenarios and grades your intended defensive actions with detailed feedback.</p>
+
+                    <div class="agent-card-footer">
+                        <a href="#app-workspace" class="agent-launch-link" data-tab-target="simulator">
+                            <span>Launch Simulator</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW CYBERSHIELD AI WORKS (INTERACTIVE MULTI-AGENT ARCHITECTURE VISUALIZATION) -->
+        <section class="saas-architecture-section" id="how-it-works">
+            <div class="section-header">
+                <span class="section-subtitle">ARCHITECTURE & FLOW</span>
+                <h2 class="section-title">How CyberShield AI Works</h2>
+                <p class="section-desc">Interactive multi-agent cognitive architecture visualization.</p>
+            </div>
+
+            <!-- LAYERED ARCHITECTURE STAGE CONTAINER -->
+            <div class="arch-network-stage reveal-on-scroll">
+                <!-- SVG Network Connecting Cables & Pulse Paths (4 Sub-Agents) -->
+                <svg class="arch-network-canvas" viewBox="0 0 1200 520" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="cyanLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.18"/>
+                            <stop offset="50%" stop-color="#00ffcc" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.18"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- User Input -> Coordinator -->
+                    <path class="arch-cable-line line-in" d="M 220 260 L 340 260" stroke="url(#cyanLineGrad)" stroke-width="2" fill="none"/>
+
+                    <!-- Coordinator -> 4 Specialist Agents (Phishing, URL, Awareness, Report) -->
+                    <path class="arch-cable-line line-agent-1" d="M 560 260 C 600 260, 600 75, 640 75" stroke="url(#cyanLineGrad)" stroke-width="1.8" fill="none"/>
+                    <path class="arch-cable-line line-agent-2" d="M 560 260 C 600 260, 600 198, 640 198" stroke="url(#cyanLineGrad)" stroke-width="1.8" fill="none"/>
+                    <path class="arch-cable-line line-agent-3" d="M 560 260 C 600 260, 600 322, 640 322" stroke="url(#cyanLineGrad)" stroke-width="1.8" fill="none"/>
+                    <path class="arch-cable-line line-agent-4" d="M 560 260 C 600 260, 600 445, 640 445" stroke="url(#cyanLineGrad)" stroke-width="1.8" fill="none"/>
+
+                    <!-- 4 Specialist Agents -> Verified Security Response -->
+                    <path class="arch-cable-line line-out" d="M 930 75 C 960 75, 960 260, 990 260" stroke="url(#cyanLineGrad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    <path class="arch-cable-line line-out" d="M 930 198 C 960 198, 960 260, 990 260" stroke="url(#cyanLineGrad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    <path class="arch-cable-line line-out" d="M 930 322 C 960 322, 960 260, 990 260" stroke="url(#cyanLineGrad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    <path class="arch-cable-line line-out" d="M 930 445 C 960 445, 960 260, 990 260" stroke="url(#cyanLineGrad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+                </svg>
+
+                <!-- 5 ARCHITECTURE LAYERS -->
+                <div class="arch-layers-grid">
+
+                    <!-- LAYER 1: USER INPUT -->
+                    <div class="arch-layer layer-input">
+                        <span class="layer-step-tag">LAYER 01</span>
+                        <div class="arch-node arch-pill-node user-node" data-agent="user">
+                            <div class="node-glow-bg"></div>
+                            <div class="node-icon-box cyan">
+                                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            </div>
+                            <div class="node-text">
+                                <h4 class="node-name">User Input Signal</h4>
+                                <p class="node-sub">Ingests email, SMS, link, or prompt payload</p>
+                            </div>
+                            <span class="node-status-dot pulse-cyan"></span>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 2: CENTRAL COORDINATOR (CORE) -->
+                    <div class="arch-layer layer-coordinator">
+                        <span class="layer-step-tag">LAYER 02</span>
+                        <div class="arch-node arch-core-node coordinator-node" data-agent="coordinator">
+                            <div class="core-orbit-ring"></div>
+                            <div class="core-pulse-glow"></div>
+                            <div class="node-icon-box core-icon">
+                                <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><line x1="10" y1="6.5" x2="14" y2="6.5"></line><line x1="6.5" y1="10" x2="6.5" y2="14"></line></svg>
+                            </div>
+                            <div class="node-text center-text">
+                                <span class="core-tag">CENTRAL ORCHESTRATOR</span>
+                                <h3 class="node-name core-title">CyberShield AI Coordinator</h3>
+                                <p class="node-sub">Dispatches & synthesizes multi-agent cognitive tasks</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 3: SPECIALIZED AI AGENTS (4 SUB-AGENTS UNDER COORDINATOR) -->
+                    <div class="arch-layer layer-agents">
+                        <span class="layer-step-tag">LAYER 03</span>
+                        <div class="agents-stack">
+
+                            <!-- Agent 1: Phishing Agent -->
+                            <div class="arch-node arch-pill-node agent-node" data-agent="phishing">
+                                <div class="node-icon-box green">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </div>
+                                <div class="node-text">
+                                    <h4 class="node-name">Phishing Agent</h4>
+                                    <p class="node-sub">Scans text for urgency, credential harvesting & fraud</p>
+                                </div>
+                                <span class="node-code-badge">phishing_agent.py</span>
+                            </div>
+
+                            <!-- Agent 2: URL Security Agent -->
+                            <div class="arch-node arch-pill-node agent-node" data-agent="url">
+                                <div class="node-icon-box blue">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                </div>
+                                <div class="node-text">
+                                    <h4 class="node-name">URL Security Agent</h4>
+                                    <p class="node-sub">Audits TLDs, typosquatting, subdomains & link patterns</p>
+                                </div>
+                                <span class="node-code-badge">url_agent.py</span>
+                            </div>
+
+                            <!-- Agent 3: Cyber Awareness Agent -->
+                            <div class="arch-node arch-pill-node agent-node" data-agent="awareness">
+                                <div class="node-icon-box yellow">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                </div>
+                                <div class="node-text">
+                                    <h4 class="node-name">Cyber Awareness Agent</h4>
+                                    <p class="node-sub">Explains attacker psychology, safety tips & quizzes</p>
+                                </div>
+                                <span class="node-code-badge">awareness_agent.py</span>
+                            </div>
+
+                            <!-- Agent 4: Report Agent -->
+                            <div class="arch-node arch-pill-node agent-node" data-agent="report">
+                                <div class="node-icon-box purple">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                </div>
+                                <div class="node-text">
+                                    <h4 class="node-name">Report Agent</h4>
+                                    <p class="node-sub">Compiles structured Markdown security audit reports</p>
+                                </div>
+                                <span class="node-code-badge">report_agent.py</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- LAYER 4 & 5: ANALYSIS / DECISION & SECURITY RESPONSE -->
+                    <div class="arch-layer layer-response">
+                        <span class="layer-step-tag">LAYER 04 & 05</span>
+                        <div class="arch-node arch-pill-node response-node" data-agent="insights">
+                            <div class="node-glow-bg green"></div>
+                            <div class="node-icon-box green">
+                                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            </div>
+                            <div class="node-text">
+                                <h4 class="node-name">Verified Security Response</h4>
+                                <p class="node-sub">Delivers score, verdict, explanation & defense actions</p>
+                            </div>
+                            <span class="node-status-dot pulse-green"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- LIVE INTERACTIVE HOVER TELEMETRY PANEL -->
+                <div class="arch-telemetry-panel">
+                    <div class="telemetry-panel-header">
+                        <span class="telemetry-title">LIVE NODE TELEMETRY INSPECTOR</span>
+                        <span class="telemetry-hint">Hover any agent node to inspect execution details</span>
+                    </div>
+                    <div class="telemetry-details-grid">
+                        <div class="telemetry-item">
+                            <span class="t-label">TARGET MODULE</span>
+                            <span class="t-val" id="detail-agent-name">Coordinator Agent</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="t-label">COGNITIVE ROLE</span>
+                            <span class="t-val" id="detail-agent-role">Central Orchestrator (coordinator_agent.py)</span>
+                        </div>
+                        <div class="telemetry-item wide">
+                            <span class="t-label">PURPOSE & PROCESS</span>
+                            <span class="t-val" id="detail-agent-purpose">Runs SecurityManager input guardrails (injection block + PII redaction), checks JSON memory for similar threats, enforces HITL clearance on high-risk TLDs, and routes to specialist sub-agents.</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="t-label">INGESTED INPUT</span>
+                            <span class="t-val code" id="detail-agent-input">Sanitized user request payload</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="t-label">GENERATED OUTPUT</span>
+                            <span class="t-val code" id="detail-agent-output">CoordinatorResponse with agent trace & routed payload</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CYBERSHIELD AI AT A GLANCE (VERIFIABLE PROJECT METRICS SECTION) -->
+        <section class="saas-metrics-glance-section" id="metrics-glance">
+            <div class="section-header">
+                <span class="section-subtitle">PROJECT VERIFIED METRICS</span>
+                <h2 class="section-title">CyberShield AI at a Glance</h2>
+                <p class="section-desc">Empirical technical specifications and architecture metrics derived directly from the verified codebase and automated test suite.</p>
+            </div>
+
+            <!-- ASYMMETRIC EDITORIAL METRICS GRID -->
+            <div class="editorial-metrics-grid">
+
+                <!-- Metric 01: Automated Test Suite (PRIMARY FEATURED CARD) -->
+                <div class="editorial-metric-card primary-featured-card reveal-on-scroll" data-delay="1">
+                    <div class="card-glow-backdrop"></div>
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">01</span>
+                        <span class="verified-tag-badge verified">[VERIFIED SUITE]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="glance-counter" data-target="40">0</span>
+                        <span class="metric-unit-text">/40</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">AUTOMATED TESTS</h3>
+                    <p class="editorial-metric-desc">100% passing Python unittest suite across 9 test files verifying all 5 agents, FastMCP tools, FastAPI endpoints, JWT revocation, PII redaction, and Scam Simulator grading.</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">PASS RATE: 100% (40/40 OK)</span>
+                    </div>
+                </div>
+
+                <!-- Metric 02: Specialized AI Agents -->
+                <div class="editorial-metric-card secondary-card-1 reveal-on-scroll" data-delay="2">
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">02</span>
+                        <span class="verified-tag-badge verified">[VERIFIED AGENTS]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="glance-counter" data-target="5">0</span>
+                        <span class="metric-unit-text">AGENTS</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">SPECIALIZED AGENTS</h3>
+                    <p class="editorial-metric-desc">CoordinatorAgent orchestrating PhishingAgent, URLAgent, AwarenessAgent, and ReportAgent via local FastMCP stdio tools (with optional Gemini API support).</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">FASTMCP + HEURISTIC / OPTIONAL GEMINI</span>
+                    </div>
+                </div>
+
+                <!-- Metric 03: Interactive Scam Scenarios -->
+                <div class="editorial-metric-card secondary-card-2 reveal-on-scroll" data-delay="3">
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">03</span>
+                        <span class="verified-tag-badge verified">[VERIFIED SCENARIOS]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="glance-counter" data-target="4">0</span>
+                        <span class="metric-unit-text">SCENARIOS</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">SIMULATOR CATEGORIES</h3>
+                    <p class="editorial-metric-desc">Interactive smishing, job offer fraud, credential harvesting, and bank alert scam roleplays with automated response scoring (Account Feature).</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">INTERACTIVE REFLEX GRADING</span>
+                    </div>
+                </div>
+
+                <!-- Metric 04: Integrated Security Workspaces -->
+                <div class="editorial-metric-card secondary-card-3 reveal-on-scroll" data-delay="4">
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">04</span>
+                        <span class="verified-tag-badge verified">[VERIFIED MODULES]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="glance-counter" data-target="6">0</span>
+                        <span class="metric-unit-text">PANELS</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">WORKSPACE MODULES</h3>
+                    <p class="editorial-metric-desc">Threat Scanner Dashboard, Learning Center &amp; Quizzes, Scam Simulator, Threat Intel, System Theme, and My Profile with Guest vs. Authenticated access.</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">GUEST SANDBOX &amp; FULL ACCOUNT TIERS</span>
+                    </div>
+                </div>
+
+                <!-- Metric 05: Server-Side Guardrails & Auth -->
+                <div class="editorial-metric-card secondary-card-4 reveal-on-scroll" data-delay="5">
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">05</span>
+                        <span class="verified-tag-badge project-data">[VERIFIED SECURITY]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="static-val-text">PBKDF2</span>
+                        <span class="metric-unit-text">+ JWT</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">GUARDRAILS & AUTH</h3>
+                    <p class="editorial-metric-desc">Server-side prompt-injection blocking & PII redaction (SSN, CC, email, phone, API keys), PBKDF2-HMAC-SHA256 hashing, lockout, and JWT logout revocation.</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">LOCAL JSON STORAGE (NO 3RD-PARTY TRACKERS)</span>
+                    </div>
+                </div>
+
+                <!-- Metric 06: Core Technical Architecture -->
+                <div class="editorial-metric-card secondary-card-5 reveal-on-scroll" data-delay="6">
+                    <div class="metric-card-top-row">
+                        <span class="metric-index-num">06</span>
+                        <span class="verified-tag-badge project-data">[PROJECT STACK]</span>
+                    </div>
+
+                    <div class="metric-hero-display">
+                        <span class="static-val-text">FastAPI</span>
+                        <span class="metric-unit-text">+ MCP</span>
+                    </div>
+
+                    <h3 class="editorial-metric-label">ENGINE ARCHITECTURE</h3>
+                    <p class="editorial-metric-desc">Python 3.12 FastAPI backend, FastMCP stdio tool server, local JSON file persistence (users.json & user_memory.json), and Vanilla JS frontend.</p>
+                    <div class="editorial-metric-footer">
+                        <span class="footer-chip">PYTHON 3.12 + UVICORN</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ZERO-TRUST ENGINE ARCHITECTURE (DEFENSE IN DEPTH 4-LAYER SECTION) -->
+        <section class="saas-security-design-section" id="security-by-design">
+            <div class="zero-trust-split-container">
+                <!-- LEFT COLUMN: EDITORIAL HEADING & STORY -->
+                <div class="zero-trust-editorial-left">
+                    <span class="section-subtitle">DEFENSE-IN-DEPTH ARCHITECTURE</span>
+                    <h2 class="section-title">Security by Design</h2>
+                    <p class="section-desc">Built with layered input/output guardrails across the FastAPI backend. CyberShield AI applies server-side PII redaction, prompt-injection filtering, and structured Pydantic API schemas to analyze user submissions safely.</p>
+                    
+                    <div class="zero-trust-trust-badge">
+                        <div class="zt-shield-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div class="zt-badge-text">
+                            <span class="zt-badge-title">DEFENSE-IN-DEPTH ENFORCED</span>
+                            <span class="zt-badge-sub">4 Tier Protection Barrier</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: VERTICAL STACK OF LARGE PRINCIPLE CARDS WITH ILLUMINATED SIGNAL LINE -->
+                <div class="zero-trust-stack-right">
+                    <div class="defense-depth-container reveal-on-scroll">
+                        <!-- Continuous Vertical Security Signal Line -->
+                        <div class="defense-signal-line">
+                            <div class="defense-signal-pulse"></div>
+                        </div>
+
+                        <!-- 4 Stacked Defense Layer Cards -->
+                        <div class="defense-layers-stack">
+                            <!-- LAYER 01 — Input Validation & PII Redaction -->
+                            <div class="defense-layer-card layer-input reveal-on-scroll" data-delay="1" data-layer="1">
+                                <div class="layer-num-tag">01</div>
+                                <div class="layer-left">
+                                    <div class="layer-icon-box">
+                                        <div class="layer-scan-beam"></div>
+                                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                    </div>
+                                </div>
+                                <div class="layer-content">
+                                    <h3 class="layer-title">Input Validation & PII Redaction</h3>
+                                    <p class="layer-desc">Validates and sanitizes incoming user prompts, email snippets, and URLs. Strips personal identifiable information (PII) before submitting context to AI models.</p>
+                                </div>
+                                <div class="layer-right">
+                                    <span class="layer-security-indicator">Layer 1 Barrier</span>
+                                </div>
+                            </div>
+
+                            <!-- LAYER 02 — Privacy Protection & Token Guard -->
+                            <div class="defense-layer-card layer-privacy reveal-on-scroll" data-delay="2" data-layer="2">
+                                <div class="layer-num-tag">02</div>
+                                <div class="layer-left">
+                                    <div class="layer-icon-box">
+                                        <div class="layer-privacy-ring"></div>
+                                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    </div>
+                                </div>
+                                <div class="layer-content">
+                                    <h3 class="layer-title">Privacy Protection & Session Guard</h3>
+                                    <p class="layer-desc">Enforces server-signed HS256 JWT authentication (with logout token revocation), local JSON file storage, and zero third-party telemetry or tracking cookies.</p>
+                                </div>
+                                <div class="layer-right">
+                                    <span class="layer-security-indicator">Layer 2 Barrier</span>
+                                </div>
+                            </div>
+
+                            <!-- LAYER 03 — Secure Agent Communication -->
+                            <div class="defense-layer-card layer-isolation reveal-on-scroll" data-delay="3" data-layer="3">
+                                <div class="layer-num-tag">03</div>
+                                <div class="layer-left">
+                                    <div class="layer-icon-box">
+                                        <div class="layer-isolate-pulse"></div>
+                                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                    </div>
+                                </div>
+                                <div class="layer-content">
+                                    <h3 class="layer-title">Modular Agent & MCP Tool Separation</h3>
+                                    <p class="layer-desc">Separates responsibilities across 5 Python agent modules backed by Pydantic schemas, local FastMCP stdio tools, and server-side prompt-injection &amp; output guardrails.</p>
+                                </div>
+                                <div class="layer-right">
+                                    <span class="layer-security-indicator">Layer 3 Barrier</span>
+                                </div>
+                            </div>
+
+                            <!-- LAYER 04 — Verified Security Response -->
+                            <div class="defense-layer-card layer-output reveal-on-scroll" data-delay="4" data-layer="4">
+                                <div class="layer-num-tag">04</div>
+                                <div class="layer-left">
+                                    <div class="layer-icon-box">
+                                        <div class="layer-check-glow"></div>
+                                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    </div>
+                                </div>
+                                <div class="layer-content">
+                                    <h3 class="layer-title">Verified Security Response</h3>
+                                    <p class="layer-desc">Performs quantitative threat scoring, evidence verification, and safe output formatting before presenting security assessments to the user.</p>
+                                </div>
+                                <div class="layer-right">
+                                    <span class="layer-security-indicator">Layer 4 Barrier</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT CYBERSHIELD AI (PROJECT STORY & MISSION SECTION) -->
+        <section class="saas-about-story-section" id="about-sec">
+            <div class="story-narrative-container">
+                <!-- LEFT COLUMN: NARRATIVE HEADINGS & MISSION CALLOUT -->
+                <div class="story-editorial-left reveal-on-scroll">
+                    <span class="section-subtitle">PROJECT STORY & MISSION</span>
+                    <h2 class="section-title">About <span class="highlight-cyan">CyberShield AI</span></h2>
+                    <p class="section-desc">Democratizing cybersecurity analysis through autonomous multi-agent intelligence and plain-language risk communication.</p>
+                    
+                    <p class="story-intro-p">Traditional security tools generate overwhelming technical logs designed for SOC analysts. CyberShield AI bridges this gap by transforming complex threat indicators into clear, human-understandable guidance for everyday users.</p>
+
+                    <div class="story-mission-quote-box">
+                        <div class="quote-mark">“</div>
+                        <p class="quote-text">Our goal is to make clear, plain-language cyber defense accessible to everyone, empowering users with <span class="highlight-blue">instant threat clarity</span> and <span class="highlight-emerald">proactive security habits</span>.</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: LARGE ROUNDED EDITORIAL STORY CARD WITH 4 NARRATIVE BLOCKS -->
+                <div class="story-editorial-right">
+                    <div class="story-main-editorial-card reveal-on-scroll">
+                        <div class="story-blocks-stack">
+
+                            <!-- BLOCK 01 — THE PROBLEM -->
+                            <div class="narrative-block-item reveal-on-scroll" data-delay="1">
+                                <div class="narrative-header-row">
+                                    <span class="narrative-num">01</span>
+                                    <span class="narrative-tag cyan">THE PROBLEM</span>
+                                </div>
+                                <h3 class="narrative-heading">Cryptic Security Telemetry</h3>
+                                <p class="narrative-paragraph">Everyday users are constantly targeted by sophisticated <span class="highlight-cyan">phishing campaigns, smishing texts, and deceptive job scams</span>. Existing security software displays cryptic IP logs and technical jargon, leaving non-technical users vulnerable to financial loss and credential theft.</p>
+                            </div>
+
+                            <!-- BLOCK 02 — THE APPROACH -->
+                            <div class="narrative-block-item reveal-on-scroll" data-delay="2">
+                                <div class="narrative-header-row">
+                                    <span class="narrative-num">02</span>
+                                    <span class="narrative-tag blue">THE APPROACH</span>
+                                </div>
+                                <h3 class="narrative-heading">Modular Multi-Agent Routing</h3>
+                                <p class="narrative-paragraph">CyberShield AI uses a central <span class="highlight-blue">Coordinator Agent</span> to apply guardrails and route each request to specialized Python agents (<span class="highlight-blue">Phishing Agent, URL Security Agent, Cyber Awareness Agent, and Report Agent</span>) backed by local FastMCP stdio tools and optional Gemini API integration.</p>
+                            </div>
+
+                            <!-- BLOCK 03 — THE EXPERIENCE -->
+                            <div class="narrative-block-item reveal-on-scroll" data-delay="3">
+                                <div class="narrative-header-row">
+                                    <span class="narrative-num">03</span>
+                                    <span class="narrative-tag yellow">THE EXPERIENCE</span>
+                                </div>
+                                <h3 class="narrative-heading">Interactive Security Workspaces</h3>
+                                <p class="narrative-paragraph">Users inspect suspicious messages, analyze web links without opening them, test their defensive reflexes in the interactive <span class="highlight-emerald">Scam Simulator</span>, and learn attacker tactics through plain-language risk breakdowns.</p>
+                            </div>
+
+                            <!-- BLOCK 04 — THE MISSION -->
+                            <div class="narrative-block-item reveal-on-scroll" data-delay="4">
+                                <div class="narrative-header-row">
+                                    <span class="narrative-num">04</span>
+                                    <span class="narrative-tag emerald">THE MISSION</span>
+                                </div>
+                                <h3 class="narrative-heading">Democratized Digital Resilience</h3>
+                                <p class="narrative-paragraph">To protect digital users across every touchpoint by replacing fear and uncertainty with <span class="highlight-cyan">verifiable threat intelligence</span>, zero-trust privacy controls, and lifelong security awareness.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUILT FOR REAL-WORLD SECURITY AWARENESS (PROJECT TRUST FOUNDATIONS) -->
+        <section class="saas-trust-foundations-section" id="trust-foundations">
+            <!-- Subtle Moving Background Grid -->
+            <div class="trust-background-grid"></div>
+
+            <div class="section-header">
+                <span class="section-subtitle">PROJECT TRUST FOUNDATIONS</span>
+                <h2 class="section-title">Built for Real-World Security Awareness</h2>
+                <p class="section-desc">Grounded in verifiable engineering pillars, rigorous automated testing, and zero-trust security standards.</p>
+            </div>
+
+            <!-- ASYMMETRIC STAGGERED TRUST CARDS GRID -->
+            <div class="editorial-trust-grid">
+
+                <!-- CARD 01: VERIFIABLE ENGINEERING -->
+                <div class="editorial-trust-card trust-stagger-left reveal-on-scroll" data-delay="1">
+                    <div class="trust-card-top-bar">
+                        <span class="trust-num-marker">01</span>
+                        <span class="trust-tag-badge">VERIFIABLE ENGINEERING</span>
+                    </div>
+
+                    <div class="trust-title-row">
+                        <div class="trust-icon-container">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                        </div>
+                        <h3 class="trust-card-heading">Verifiable Engineering</h3>
+                    </div>
+
+                    <p class="trust-card-paragraph">Built on Python 3.12, FastAPI ASGI services, FastMCP stdio tools, Pydantic schemas, and a Vanilla JS frontend with modular agent classes (and optional Gemini API integration).</p>
+
+                    <div class="trust-card-bottom">
+                        <div class="trust-active-indicator-line"></div>
+                        <span class="trust-footer-note">DOCUMENTED TECHNICAL SPECIFICATION</span>
+                    </div>
+                </div>
+
+                <!-- CARD 02: AUTOMATED TESTING -->
+                <div class="editorial-trust-card trust-stagger-right reveal-on-scroll" data-delay="2">
+                    <div class="trust-card-top-bar">
+                        <span class="trust-num-marker">02</span>
+                        <span class="trust-tag-badge">AUTOMATED TESTING</span>
+                    </div>
+
+                    <div class="trust-title-row">
+                        <div class="trust-icon-container">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <h3 class="trust-card-heading">Automated Test Suite</h3>
+                    </div>
+
+                    <p class="trust-card-paragraph">Backed by a 100% passing Python unittest test suite (40/40 tests across 9 files) verifying FastAPI endpoints, all 5 agents, FastMCP tools, JWT revocation, PII redaction, and Scam Simulator grading.</p>
+
+                    <div class="trust-card-bottom">
+                        <div class="trust-active-indicator-line"></div>
+                        <span class="trust-footer-note">100% PASS RATE (40/40 OK)</span>
+                    </div>
+                </div>
+
+                <!-- CARD 03: ZERO-TRUST SECURITY -->
+                <div class="editorial-trust-card trust-stagger-left reveal-on-scroll" data-delay="3">
+                    <div class="trust-card-top-bar">
+                        <span class="trust-num-marker">03</span>
+                        <span class="trust-tag-badge">SECURITY CONTROLS</span>
+                    </div>
+
+                    <div class="trust-title-row">
+                        <div class="trust-icon-container">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3 class="trust-card-heading">Server-Side Security Controls</h3>
+                    </div>
+
+                    <p class="trust-card-paragraph">Enforces server-signed HS256 JWT authentication (with logout revocation), server-side PII redaction, prompt-injection filtering, local JSON persistence, and zero third-party tracking scripts.</p>
+
+                    <div class="trust-card-bottom">
+                        <div class="trust-active-indicator-line"></div>
+                        <span class="trust-footer-note">DEFENSE-IN-DEPTH ENFORCEMENT</span>
+                    </div>
+                </div>
+
+                <!-- CARD 04: RESPONSIBLE AI COMMUNICATION -->
+                <div class="editorial-trust-card trust-stagger-right reveal-on-scroll" data-delay="4">
+                    <div class="trust-card-top-bar">
+                        <span class="trust-num-marker">04</span>
+                        <span class="trust-tag-badge">RESPONSIBLE AI</span>
+                    </div>
+
+                    <div class="trust-title-row">
+                        <div class="trust-icon-container">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <h3 class="trust-card-heading">Responsible AI Guidance</h3>
+                    </div>
+
+                    <p class="trust-card-paragraph">Translates complex technical threat indicators into plain-language educational advice, empowering user security reflexes without alarmist panic or exaggerated claims.</p>
+
+                    <div class="trust-card-bottom">
+                        <div class="trust-active-indicator-line"></div>
+                        <span class="trust-footer-note">HUMAN-CENTERED RISK EXPLANATION</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GET STARTED & CONNECT (PREMIUM FINAL CTA SECTION) -->
+        <section class="saas-contact-section" id="contact-sec">
+            <div class="final-cta-container reveal-on-scroll">
+                <!-- Background Cybersecurity Visual Stage -->
+                <div class="final-visual-stage">
+                    <div class="final-threat-scan-beam"></div>
+                    <div class="final-shield-wrapper">
+                        <div class="final-shield-glow"></div>
+                        <svg viewBox="0 0 24 24" width="70" height="70" stroke="var(--primary-neon)" stroke-width="1.8" fill="none" class="final-shield-svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    </div>
+
+                    <!-- Ambient Orbiting Nodes -->
+                    <div class="final-network-node node-1"></div>
+                    <div class="final-network-node node-2"></div>
+                    <div class="final-network-node node-3"></div>
+                    <div class="final-data-particle p-alpha"></div>
+                    <div class="final-data-particle p-beta"></div>
+                </div>
+
+                <!-- Main CTA Content -->
+                <div class="final-cta-content">
+                    <span class="section-subtitle">GET STARTED</span>
+                    <h2 class="section-title">Start with CyberShield AI</h2>
+                    <p class="section-desc">Launch the interactive Threat Scanner, Cybersecurity Learning Center, or Scam Simulator directly in your browser.</p>
+
+                    <!-- CTA Action Buttons -->
+                    <div class="final-cta-actions">
+                        <a href="#app-workspace" class="saas-btn primary-glow btn-lg final-btn-primary" id="btn-final-get-started">
+                            <span>Get Started</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="btn-arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#hero-features" class="saas-btn secondary-glass btn-lg final-btn-secondary" id="btn-final-explore">
+                            <span>Explore Platform</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="btn-play-icon"><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                        </a>
+                    </div>
+
+                    <!-- Trust Footer Line -->
+                    <div class="final-trust-line">
+                        <span class="trust-badge-dot"></span>
+                        <span>AI-powered • Multi-agent • Security-first</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE ACCESS GATE (2 Side-by-Side Floating Cards) -->
+        <section class="workspace-access-gate" id="workspace-access-gate">
+            <div class="section-header">
+                <span class="section-subtitle">GET STARTED</span>
+                <h2 class="section-title">Launch CyberShield AI</h2>
+                <p class="section-desc">Choose between the full personal workspace or a quick guest preview.</p>
+            </div>
+            <div class="access-tiers-grid">
+                <div class="access-tier-card tier-user">
+                    <span class="tier-badge pro">FREE ACCOUNT</span>
+                    <h3 class="tier-title">Full Security Workspace</h3>
+                    <p class="tier-sub">Complete threat analysis, training tools, and saved personal history.</p>
+                    <ul class="tier-feature-list">
+                        <li>Phishing &amp; URL Threat Scanners</li>
+                        <li>Personal Scan History &amp; Audit Reports (.md)</li>
+                        <li>Scam Simulator &amp; Graded Quizzes</li>
+                        <li>Threat Intel Analytics &amp; Profile</li>
+                    </ul>
+                    <div class="tier-actions">
+                        <button type="button" class="saas-btn primary-glow" id="btn-gate-login">Sign In</button>
+                        <button type="button" class="saas-btn secondary-glass" id="btn-gate-signup">Create Account</button>
+                    </div>
+                </div>
+
+                <div class="access-tier-card tier-guest">
+                    <span class="tier-badge guest">QUICK PREVIEW</span>
+                    <h3 class="tier-title">Guest Sandbox</h3>
+                    <p class="tier-sub">Test core threat scanning and learning tools with no sign-up required.</p>
+                    <ul class="tier-feature-list">
+                        <li>Phishing Message Scanner</li>
+                        <li>Passive URL Security Guard</li>
+                        <li>Cybersecurity Learning Library</li>
+                        <li>Temporary session — no data saved</li>
+                    </ul>
+                    <div class="tier-actions">
+                        <button type="button" class="saas-btn secondary-glass" id="btn-gate-guest">Try Guest Sandbox</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPLICATION WORKSPACE MODULES (Hidden on Public Landing Page until Authenticated or Guest Sandbox Entered) -->
+        <div class="app-container hidden" id="app-workspace">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="shield-logo">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h2>CyberShield <span class="neon-text">AI</span></h2>
+                </div>
+                
+                <div class="workspace-tier-pill" id="workspace-tier-pill">GUEST SANDBOX</div>
+
+                <nav class="nav-menu">
+                    <button class="nav-item active" id="nav-dashboard">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                        Dashboard
+                    </button>
+                    <button class="nav-item" id="nav-quiz">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        Learning Center
+                    </button>
+                    <button class="nav-item" id="nav-simulator">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Scam Simulator
+                    </button>
+                    <button class="nav-item" id="nav-intel">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Threat Intel
+                    </button>
+                    <button class="nav-item" id="nav-settings">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        System Theme
+                    </button>
+                    <button class="nav-item" id="nav-auth">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span id="nav-auth-label">Login / Sign Up</span>
+                    </button>
+                </nav>
+
+                <div class="memory-sidebar-section" id="memory-sidebar-section">
+                    <h3><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Scan History</h3>
+                    <div class="history-list" id="history-list">
+                        <p class="empty-history">No threat scans yet</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Workspace Content -->
+            <main class="main-content">
+                <!-- Guest Mode Compact Banner (Only visible in Guest Sandbox) -->
+                <div class="guest-mode-banner hidden" id="guest-mode-banner">
+                    <div class="guest-banner-text">
+                        <strong>Guest Sandbox Mode</strong>
+                        <span>Sign in for Scam Simulator, Threat Intel, Personal History, Graded Quizzes &amp; Report Downloads.</span>
+                    </div>
+                    <div class="guest-banner-actions">
+                        <button type="button" class="saas-btn primary-glow btn-sm" id="btn-banner-signin">Sign In</button>
+                        <button type="button" class="saas-btn secondary-glass btn-sm" id="btn-banner-exit">Exit</button>
+                    </div>
+                </div>
+
+                <header class="top-bar dashboard-header-centered">
+                    <div class="dashboard-header-content">
+                        <div class="status-indicator-badge">
+                            <span class="pulse-dot"></span>
+                            <span>Guardrails Active</span>
+                        </div>
+                        <h2 id="workspace-current-title" class="dashboard-title">CyberShield AI Threat Scanner</h2>
+                        <p class="dashboard-subtitle">Multi-agent threat evaluation and passive risk inspection.</p>
+                    </div>
+                </header>
+
+                <!-- Multi-Agent Trace visualization -->
+                <div class="agent-visualization-container hidden" id="agent-vis-container">
+                    <div class="vis-header">
+                        <h4>🕵️ Multi-Agent Activity Trace</h4>
+                        <span class="active-agent-badge" id="active-agent-name">Coordinator Active</span>
+                    </div>
+                    <div class="vis-flow">
+                        <div class="vis-node" id="node-coordinator">
+                            <div class="node-icon">C</div>
+                            <span>Coordinator</span>
+                        </div>
+                        <div class="vis-connector" id="conn-phishing"></div>
+                        <div class="vis-node" id="node-phishing">
+                            <div class="node-icon">P</div>
+                            <span>Phishing Agent</span>
+                        </div>
+                        <div class="vis-connector" id="conn-url"></div>
+                        <div class="vis-node" id="node-url">
+                            <div class="node-icon">U</div>
+                            <span>URL Agent</span>
+                        </div>
+                        <div class="vis-connector" id="conn-awareness"></div>
+                        <div class="vis-node" id="node-awareness">
+                            <div class="node-icon">A</div>
+                            <span>Awareness Agent</span>
+                        </div>
+                    </div>
+                    <div class="vis-log-container" id="vis-log-container">
+                        <div class="vis-log-header">Agent Execution Logs</div>
+                        <div class="vis-log-list" id="vis-log-list"></div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid View (ONLY 2 CORE SECURITY MODULES) -->
+                <div class="dashboard-grid" id="dashboard-grid">
+                    <!-- MODULE 1: MESSAGE SCANNER -->
+                    <section class="card dashboard-module-card" id="card-message-scanner">
+                        <div class="module-card-header">
+                            <span class="module-icon-badge">📱 MESSAGE SCANNER</span>
+                            <h3>Phishing Message Scanner</h3>
+                            <p class="module-desc">Paste suspect email, SMS, or chat text for AI security evaluation.</p>
+                        </div>
+
+                        <div class="module-input-group">
+                            <label for="phishing-input" class="input-label">Paste Suspect Message Text</label>
+                            <textarea id="phishing-input" placeholder="e.g. URGENT: Your bank account has been locked. Click http://bank-verify-login.com to confirm your password immediately..."></textarea>
+                            
+                            <div class="preset-pills">
+                                <span class="pill-label">Try Example:</span>
+                                <button class="preset-btn" data-type="phishing" data-preset="Urgent Bank Suspension SMS: Action required in 15 mins!">Bank Scam</button>
+                                <button class="preset-btn" data-type="phishing" data-preset="HR Update: Your salary revision document is ready. Open attachment now.">HR Salary</button>
+                                <button class="preset-btn" data-type="phishing" data-preset="Package delivery failed. Update details at http://post-track-verify.xyz">Package Track</button>
+                            </div>
+                            
+                            <button class="scan-btn primary-glow" id="btn-scan-phishing">
+                                <span class="btn-text">Analyze Message</span>
+                                <span class="loader hidden" id="loader-phishing"></span>
+                            </button>
+                        </div>
+
+                        <!-- Message Scanner Analysis Result Container -->
+                        <div class="module-output-area" id="msg-scanner-output">
+                            <!-- Empty Initial State -->
+                            <div class="module-state-box empty" id="msg-empty-state">
+                                <div class="empty-icon-shield">
+                                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="var(--primary-neon)" stroke-width="1.8" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </div>
+                                <h4>Ready to Scan Message</h4>
+                                <p>Paste a suspicious message above and click <strong>Analyze Message</strong> to initiate multi-agent risk evaluation.</p>
+                            </div>
+
+                            <!-- Scanning Loader State -->
+                            <div class="module-state-box scanning hidden" id="msg-scanning-state">
+                                <div class="scanning-spinner"></div>
+                                <h4>Analyzing Message...</h4>
+                                <p>Evaluating linguistic triggers, urgency fear tactics, & credential harvesting signatures.</p>
+                            </div>
+
+                            <!-- Evaluated Result State -->
+                            <div class="module-state-box result hidden" id="msg-result-display">
+                                <div class="memory-alert-banner hidden" id="msg-memory-alert">
+                                    <span>🧠</span> <span id="msg-memory-alert-text"></span>
+                                </div>
+                                <div class="result-header-row">
+                                    <span class="badge" id="msg-risk-badge">SAFE</span>
+                                    <div class="score-pill">RISK SCORE: <strong id="msg-score-val">0</strong>/100</div>
+                                </div>
+                                <h4 class="result-threat-title" id="msg-threat-type">No Threats Identified</h4>
+                                <p class="result-summary-desc" id="msg-threat-summary">The submitted text contains no malicious indicators.</p>
+
+                                <div class="result-section">
+                                    <h5>🔍 Suspicious Indicators Detected</h5>
+                                    <ul class="result-list" id="msg-evidence-list"></ul>
+                                </div>
+
+                                <div class="result-section">
+                                    <h5>🛡️ Recommended Safe Action</h5>
+                                    <ul class="result-list" id="msg-recs-list"></ul>
+                                </div>
+
+                                <div class="result-actions-bar">
+                                    <button type="button" class="saas-btn secondary-glass btn-sm report-export-btn" id="btn-download-msg-report">
+                                        📄 Download Audit Report (.md)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Error State -->
+                            <div class="module-state-box error hidden" id="msg-error-display">
+                                ⚠️ <span id="msg-error-text">Please paste or enter a message to scan.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: URL SECURITY GUARD -->
+                    <section class="card dashboard-module-card" id="card-url-guard">
+                        <div class="module-card-header">
+                            <span class="module-icon-badge">🌐 URL SECURITY GUARD</span>
+                            <h3>URL Security Guard</h3>
+                            <p class="module-desc">Audit domain reputation and link security passively without loading remote servers.</p>
+                        </div>
+
+                        <div class="url-safety-warning-banner">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--accent-yellow)" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <span><strong>Passive Inspection Only:</strong> Links are safely parsed without executing code.</span>
+                        </div>
+
+                        <div class="module-input-group">
+                            <label for="url-input" class="input-label">Enter Link / URL to Audit</label>
+                            <input type="text" id="url-input" placeholder="e.g. http://secure-login-update.account-verify-service.com/login" />
+
+                            <div class="preset-pills">
+                                <span class="pill-label">Try Example:</span>
+                                <button class="preset-btn" data-type="url" data-preset="http://paypa1-security-login.com">Typosquatting URL</button>
+                                <button class="preset-btn" data-type="url" data-preset="http://login.microsoftonline.com.fake-auth.xyz">Subdomain Spoof</button>
+                            </div>
+
+                            <button class="scan-btn primary-glow" id="btn-scan-url">
+                                <span class="btn-text">Audit Link Reputation</span>
+                                <span class="loader hidden" id="loader-url"></span>
+                            </button>
+                        </div>
+
+                        <!-- URL Security Guard Analysis Result Container -->
+                        <div class="module-output-area" id="url-scanner-output">
+                            <!-- Empty Initial State -->
+                            <div class="module-state-box empty" id="url-empty-state">
+                                <div class="empty-icon-shield">
+                                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="var(--primary-neon)" stroke-width="1.8" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                </div>
+                                <h4>Ready to Audit Link</h4>
+                                <p>Enter a URL above and click <strong>Audit Link Reputation</strong> to run domain age & SSL security evaluation.</p>
+                            </div>
+
+                            <!-- Scanning Loader State -->
+                            <div class="module-state-box scanning hidden" id="url-scanning-state">
+                                <div class="scanning-spinner"></div>
+                                <h4>Auditing Link Reputation...</h4>
+                                <p>Evaluating domain age, typosquatting variants, & SSL certificate validity.</p>
+                            </div>
+
+                            <!-- Evaluated Result State -->
+                            <div class="module-state-box result hidden" id="url-result-display">
+                                <div class="memory-alert-banner hidden" id="url-memory-alert">
+                                    <span>🧠</span> <span id="url-memory-alert-text"></span>
+                                </div>
+                                <div class="result-header-row">
+                                    <span class="badge" id="url-risk-badge">SAFE</span>
+                                    <div class="score-pill">RISK SCORE: <strong id="url-score-val">0</strong>/100</div>
+                                </div>
+                                <h4 class="result-threat-title" id="url-threat-type">Domain Verified Safe</h4>
+                                <p class="result-summary-desc" id="url-threat-summary">The audited URL displays no malicious indicators.</p>
+
+                                <div class="result-section">
+                                    <h5>🔍 Suspicious Characteristics</h5>
+                                    <ul class="result-list" id="url-evidence-list"></ul>
+                                </div>
+
+                                <div class="result-section">
+                                    <h5>🛡️ Recommended Safe Action</h5>
+                                    <ul class="result-list" id="url-recs-list"></ul>
+                                </div>
+
+                                <div class="result-actions-bar">
+                                    <button type="button" class="saas-btn secondary-glass btn-sm report-export-btn" id="btn-download-url-report">
+                                        📄 Download Audit Report (.md)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Error State -->
+                            <div class="module-state-box error hidden" id="url-error-display">
+                                ⚠️ <span id="url-error-text">Please enter a valid URL or link to audit.</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Learning Center Panel (THREAT LOOKUP ONLY) -->
+                <div class="learning-panel hidden" id="learning-section">
+                    <div class="section-header learning-header centered-learning-header">
+                        <span class="section-subtitle">THREAT INTELLIGENCE</span>
+                        <h2 class="section-title">Threat Intelligence Learning Center</h2>
+                        <p class="section-desc">Explore cybersecurity threats, attack patterns, warning signs, and protective measures with AI-powered intelligence.</p>
+                    </div>
+
+                    <div class="threat-lookup-container">
+                        <!-- Threat Lookup Card -->
+                        <div class="card threat-lookup-card">
+                            <div class="lookup-input-bar">
+                                <label for="threat-lookup-input" class="input-label">Search Cybersecurity Threat Repository</label>
+                                <div class="search-input-group">
+                                    <div class="search-input-inner">
+                                        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="var(--primary-neon)" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                        <input type="text" id="threat-lookup-input" placeholder="Search threats... (e.g. Phishing, Ransomware, Zero-Day, SQL Injection)" />
+                                        <button class="clear-btn hidden" id="btn-threat-clear" type="button" aria-label="Clear search input">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                        </button>
+                                    </div>
+                                    <button class="saas-btn primary-glow" id="btn-threat-lookup">
+                                        <span class="btn-text">Lookup Threat</span>
+                                        <span class="loader hidden" id="loader-threat-lookup"></span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="preset-pills threat-presets" id="threat-topic-pills">
+                                <span class="pill-label">Popular Cybersecurity Topics (26 Indexed — or ask any topic):</span>
+                                <button class="preset-btn" data-lookup="Phishing">Phishing</button>
+                                <button class="preset-btn" data-lookup="Prompt Injection">Prompt Injection</button>
+                                <button class="preset-btn" data-lookup="Smishing">Smishing</button>
+                                <button class="preset-btn" data-lookup="Vishing">Vishing</button>
+                                <button class="preset-btn" data-lookup="Quishing">Quishing (QR Scam)</button>
+                                <button class="preset-btn" data-lookup="Internship Scam">Internship Scam</button>
+                                <button class="preset-btn" data-lookup="Social Engineering">Social Engineering</button>
+                                <button class="preset-btn" data-lookup="Ransomware">Ransomware</button>
+                                <button class="preset-btn" data-lookup="Malware">Malware</button>
+                                <button class="preset-btn" data-lookup="Credential Harvesting">Credential Harvesting</button>
+                                <button class="preset-btn" data-lookup="MFA Fatigue">MFA Fatigue</button>
+                                <button class="preset-btn" data-lookup="Typosquatting">Typosquatting</button>
+                                <button class="preset-btn" data-lookup="CEO Fraud">CEO Fraud</button>
+                                <button class="preset-btn" data-lookup="SIM Swap">SIM Swap</button>
+                                <button class="preset-btn" data-lookup="Voice AI">Voice AI</button>
+                                <button class="preset-btn" data-lookup="SQL Injection">SQL Injection</button>
+                                <button class="preset-btn" data-lookup="XSS">XSS</button>
+                                <button class="preset-btn" data-lookup="CSRF">CSRF</button>
+                                <button class="preset-btn" data-lookup="Man in the Middle">MITM</button>
+                                <button class="preset-btn" data-lookup="Brute Force">Brute Force</button>
+                                <button class="preset-btn" data-lookup="Zero-Day">Zero-Day</button>
+                                <button class="preset-btn" data-lookup="DDoS">DDoS</button>
+                                <button class="preset-btn" data-lookup="Password Security">Password Security</button>
+                            </div>
+
+                            <!-- States Container -->
+                            <div class="threat-lookup-output" id="threat-lookup-output">
+                                <!-- Empty Initial State -->
+                                <div class="lookup-state-box empty" id="lookup-empty-state">
+                                    <div class="empty-icon-shield">
+                                        <svg viewBox="0 0 24 24" width="40" height="40" stroke="var(--primary-neon)" stroke-width="1.8" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                    </div>
+                                    <h4>Threat Intelligence Console Ready</h4>
+                                    <p>Search for a cybersecurity threat or select a topic.</p>
+                                </div>
+
+                                <!-- Loading State -->
+                                <div class="lookup-state-box loading hidden" id="lookup-loading-state">
+                                    <div class="scanning-spinner"></div>
+                                    <h4>Looking up threat...</h4>
+                                    <p>Querying threat dictionary, indicator signatures, & mitigation controls.</p>
+                                </div>
+
+                                <!-- Result Display State -->
+                                <div class="lookup-state-box result hidden" id="lookup-result-display">
+                                    <div class="result-top-header">
+                                        <div class="threat-title-group">
+                                            <span class="badge threat-type-badge" id="lookup-result-type">MOBILE THREAT / SMS SCAM</span>
+                                            <h3 class="threat-prominent-name" id="lookup-result-name">Smishing (SMS Phishing)</h3>
+                                        </div>
+                                        <div class="risk-badge-pill" id="lookup-result-risk-pill">
+                                            RISK LEVEL: <strong id="lookup-result-risk">HIGH</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="lookup-section">
+                                        <h4>📜 Overview Description</h4>
+                                        <p id="lookup-result-desc">Description text...</p>
+                                    </div>
+
+                                    <div class="lookup-grid-two">
+                                        <div class="lookup-section">
+                                            <h4>⚠️ Common Indicators</h4>
+                                            <ul class="lookup-list" id="lookup-result-indicators"></ul>
+                                        </div>
+                                        <div class="lookup-section">
+                                            <h4>⚙️ How It Works (Attacker Mechanics)</h4>
+                                            <p id="lookup-result-how-it-works">Explaining mechanics...</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="lookup-section highlight-box">
+                                        <h4>🛡️ How To Stay Safe (Protective Measures)</h4>
+                                        <ul class="lookup-list" id="lookup-result-safety"></ul>
+                                    </div>
+
+                                    <!-- Interactive Cyber Awareness Quiz powered by AwarenessAgent -->
+                                    <div class="lookup-section quiz-module-box hidden" id="lookup-quiz-box">
+                                        <h4>🎯 Interactive Awareness Check (Quiz)</h4>
+                                        <p class="quiz-q-text" id="lookup-quiz-question"></p>
+                                        <div class="quiz-options-grid" id="lookup-quiz-options"></div>
+                                        <div class="quiz-feedback-banner hidden" id="lookup-quiz-feedback"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Empty / Not Found State -->
+                                <div class="lookup-state-box not-found hidden" id="lookup-not-found-state">
+                                    <div class="not-found-icon">🔍</div>
+                                    <h4>No threat information found for this query.</h4>
+                                    <p>No records matched "<span id="lookup-missing-query"></span>". Try searching for topics like "Phishing", "Ransomware", "SQL Injection", or "Malware".</p>
+                                </div>
+
+                                <!-- Error State -->
+                                <div class="lookup-state-box error hidden" id="lookup-error-state">
+                                    ⚠️ <span id="lookup-error-text">Please enter a threat topic to search.</span>
+                                </div>
+                            </div>
+
+                            <!-- Saved Quiz & Learning Progress -->
+                            <div class="learning-progress-box" id="learning-progress-box">
+                                <h4>📚 Recent Learning &amp; Quiz Progress</h4>
+                                <div class="learning-history-list" id="learning-history-list">
+                                    <p class="empty-history">Complete an awareness quiz above to track your progress.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scam Training Simulator Console -->
+                <div class="simulator-panel hidden" id="sim-section">
+                    <div class="section-header sim-header">
+                        <span class="section-subtitle">SCAM SIMULATOR</span>
+                        <h2 class="section-title">Test Your Cybersecurity Awareness</h2>
+                        <p class="section-desc">Practice reacting to realistic threat scenarios in a safe environment and receive instant AI feedback.</p>
+                    </div>
+
+                    <!-- Flow Stepper Bar (INPUT → AI ANALYSIS → THREAT RESULT → EXPLANATION) -->
+                    <div class="sim-flow-stepper">
+                        <div class="sim-step active">
+                            <span class="step-num">01</span>
+                            <span class="step-label">SELECT SCENARIO</span>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="sim-step">
+                            <span class="step-num">02</span>
+                            <span class="step-label">SUBMIT REFLEX</span>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="sim-step">
+                            <span class="step-num">03</span>
+                            <span class="step-label">AI EVALUATION</span>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="sim-step">
+                            <span class="step-num">04</span>
+                            <span class="step-label">SAFETY SCORECARD</span>
+                        </div>
+                    </div>
+
+                    <div class="sim-grid">
+                        <!-- Left Panel: Scenario Controls & Input -->
+                        <div class="card sim-controls-card">
+                            <div class="card-head-bar">
+                                <span class="card-attr-tag">INPUT & SCENARIO</span>
+                                <h3>Select Threat Category</h3>
+                            </div>
+                            
+                            <div class="category-grid">
+                                <button class="cat-btn active" data-cat="smishing">
+                                    <span class="cat-icon">📱</span>
+                                    <span>Smishing SMS</span>
+                                </button>
+                                <button class="cat-btn" data-cat="job_scam">
+                                    <span class="cat-icon">💼</span>
+                                    <span>Fake Job Offer</span>
+                                </button>
+                                <button class="cat-btn" data-cat="credential_harvesting">
+                                    <span class="cat-icon">🔑</span>
+                                    <span>Account Verification</span>
+                                </button>
+                                <button class="cat-btn" data-cat="bank_fraud">
+                                    <span class="cat-icon">🏦</span>
+                                    <span>Urgent Bank Alert</span>
+                                </button>
+                            </div>
+
+                            <!-- Generated Scenario Context Box -->
+                            <div class="scenario-prompt-box hidden" id="sim-scenario-box">
+                                <div class="scenario-meta">
+                                    <span class="scenario-attr-label">ACTIVE THREAT VECTOR:</span>
+                                    <span class="scenario-badge" id="sim-cat-badge">SMISHING</span>
+                                </div>
+                                <p class="scenario-text" id="sim-scenario-text">Generating scenario...</p>
+                            </div>
+
+                            <!-- User Intended Response Input Area -->
+                            <div class="response-group">
+                                <label for="sim-user-input" class="input-label">
+                                    <span>HOW WOULD YOU RESPOND TO THIS SCENARIO?</span>
+                                    <span class="helper-text">(Type your intended security action below)</span>
+                                </label>
+                                <textarea id="sim-user-input" placeholder="e.g. I will ignore the link, block the sender number, and call my bank's official helpline directly."></textarea>
+                                
+                                <!-- Dynamic Validation & Error Message Banner -->
+                                <div class="sim-error-banner hidden" id="sim-error-msg"></div>
+
+                                <div class="sim-btn-row">
+                                    <button class="sim-btn saas-btn primary-glow" id="btn-grade-sim">
+                                        <span class="btn-text">Submit Response for AI Grading</span>
+                                        <span class="loader hidden" id="loader-sim"></span>
+                                    </button>
+                                    <button class="sim-btn saas-btn secondary-glass" id="btn-reset-sim" type="button">
+                                        <span>🔄 Reset & Try Another</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: AI Safety Feedback Scorecard -->
+                        <div class="card sim-feedback-card">
+                            <!-- Empty Initial State -->
+                            <div class="empty-state" id="sim-empty-grade">
+                                <div class="empty-icon-shield">
+                                    <svg viewBox="0 0 24 24" width="44" height="44" stroke="var(--primary-neon)" stroke-width="1.8" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                                </div>
+                                <h3>AI Safety Scorecard Ready</h3>
+                                <p>Select a scenario category, enter your intended response, and submit to view your safety score.</p>
+                            </div>
+
+                            <!-- Evaluated Grade Display -->
+                            <div class="sim-grade-display hidden" id="sim-grade-card">
+                                <div class="grade-header">
+                                    <div class="grade-badge-circle" id="sim-grade-circle">
+                                        <span id="sim-grade-score">95</span>
+                                        <small>GRADE</small>
+                                    </div>
+                                    <div class="grade-verdict">
+                                        <span class="verdict-attr-label">AI SAFETY SCORECARD RESULT</span>
+                                        <h3 id="sim-verdict-title">EXCELLENT REFLEXES</h3>
+                                        <p id="sim-verdict-desc">Your response correctly identified psychological urgency triggers.</p>
+                                    </div>
+                                </div>
+
+                                <div class="grade-details">
+                                    <div class="grade-box strength">
+                                        <h4><span class="box-icon">✅</span> Key Strengths</h4>
+                                        <ul id="sim-strengths-list"></ul>
+                                    </div>
+                                    <div class="grade-box vulnerability">
+                                        <h4><span class="box-icon">⚠️</span> Potential Vulnerabilities</h4>
+                                        <ul id="sim-weakness-list"></ul>
+                                    </div>
+                                    <div class="grade-box advice">
+                                        <h4><span class="box-icon">🛡️</span> Recommended Reflexes</h4>
+                                        <p id="sim-advice-text"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Reset & Retry Bar -->
+                                <div class="sim-reset-bar" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: right;">
+                                    <button class="saas-btn secondary-glass" id="btn-try-another-sim" type="button">
+                                        <span>🔄 Try Another Scenario</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Intelligence Telemetry Dashboard -->
+                <div class="intel-panel hidden" id="intel-section">
+                    <div class="intel-header">
+                        <h2>📊 Personal Threat Intelligence Telemetry</h2>
+                        <p>Aggregated telemetry insights derived from your passive threat scans and local JSON scan history.</p>
+                    </div>
+
+                    <div class="telemetry-grid">
+                        <div class="card tel-stat-card">
+                            <span class="tel-lbl">Total Scans Audited</span>
+                            <span class="tel-val" id="tel-total-scans">0</span>
+                        </div>
+                        <div class="card tel-stat-card high">
+                            <span class="tel-lbl">High Risk Threats</span>
+                            <span class="tel-val" id="tel-high-scans">0</span>
+                        </div>
+                        <div class="card tel-stat-card med">
+                            <span class="tel-lbl">Medium Suspicious</span>
+                            <span class="tel-val" id="tel-med-scans">0</span>
+                        </div>
+                        <div class="card tel-stat-card safe">
+                            <span class="tel-lbl">Verified Safe</span>
+                            <span class="tel-val" id="tel-safe-scans">0</span>
+                        </div>
+                    </div>
+
+                    <div class="intel-charts-grid">
+                        <div class="card chart-card">
+                            <h3>Threat Category Distribution</h3>
+                            <div class="category-bars-container" id="category-bars-container"></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Recent Scan Risk Severity Trend</h3>
+                            <div class="trend-chart-container" id="trend-chart-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="card intel-recent-card" style="margin-top: 24px;">
+                        <div class="intel-recent-header">
+                            <div>
+                                <h3>📋 Your Audited Threat Scans</h3>
+                                <p class="settings-sub">Every message and URL you scan while signed in automatically populates your telemetry charts and log below.</p>
+                            </div>
+                            <button type="button" class="saas-btn primary-glow btn-sm" id="btn-intel-run-scan">+ Run New Scan</button>
+                        </div>
+                        <div class="intel-recent-list" id="intel-recent-list">
+                            <p class="empty-history">No personal scans audited yet. Click "+ Run New Scan" to analyze a message or URL.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Theme Panel -->
+                <div class="settings-panel hidden" id="settings-section">
+                    <div class="settings-header">
+                        <h2>🎨 System Theme &amp; Appearance</h2>
+                        <p>Select a color theme for CyberShield AI. Your selection is saved to your account profile.</p>
+                    </div>
+
+                    <div class="card settings-card">
+                        <h3>Color Theme Palette</h3>
+                        <p class="settings-sub">Choose your preferred dark interface theme:</p>
+
+                        <div class="theme-grid">
+                            <!-- Theme Card 1: Navy Blue -->
+                            <div class="theme-card active" data-theme-id="navy" id="theme-navy" tabindex="0">
+                                <div class="theme-preview navy-preview">
+                                    <div class="tp-header"></div>
+                                    <div class="tp-sidebar"></div>
+                                    <div class="tp-content">
+                                        <div class="tp-pill"></div>
+                                        <div class="tp-btn"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <h4>Navy Blue <span class="active-indicator">Default</span></h4>
+                                    <p>Deep midnight navy with bright cyan accents.</p>
+                                </div>
+                            </div>
+
+                            <!-- Theme Card 2: Crimson Red -->
+                            <div class="theme-card" data-theme-id="crimson" id="theme-crimson" tabindex="0">
+                                <div class="theme-preview crimson-preview">
+                                    <div class="tp-header"></div>
+                                    <div class="tp-sidebar"></div>
+                                    <div class="tp-content">
+                                        <div class="tp-pill"></div>
+                                        <div class="tp-btn"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <h4>Crimson Red</h4>
+                                    <p>Dark ruby backdrop with neon red threat indicators.</p>
+                                </div>
+                            </div>
+
+                            <!-- Theme Card 3: Emerald Green -->
+                            <div class="theme-card" data-theme-id="emerald" id="theme-emerald" tabindex="0">
+                                <div class="theme-preview emerald-preview">
+                                    <div class="tp-header"></div>
+                                    <div class="tp-sidebar"></div>
+                                    <div class="tp-content">
+                                        <div class="tp-pill"></div>
+                                        <div class="tp-btn"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <h4>Emerald Green</h4>
+                                    <p>Dark cyber emerald backdrop with radiant green glows.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-features-summary" style="margin-top: 24px;">
+                            <h4>Theme System Specs</h4>
+                            <ul class="settings-features-list">
+                                <li><strong>CSS Variables Engine:</strong> Smooth color palette transition across panels, borders, badges, and buttons.</li>
+                                <li><strong>Account &amp; Local Persistence:</strong> Syncs to your user record in <code>backend/data/users.json</code> and restores via <code>localStorage</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated My Profile & Active Session Panel -->
+                <div class="profile-panel hidden" id="profile-section">
+                    <div class="settings-header">
+                        <h2>👤 My Profile &amp; Active Session</h2>
+                        <p>Your account information, personal security stats, and live JWT session details.</p>
+                    </div>
+
+                    <div class="card profile-hero-card">
+                        <div class="profile-hero-left">
+                            <div class="profile-avatar-lg" id="prof-avatar-lg">U</div>
+                            <div class="profile-hero-meta">
+                                <h3 id="prof-full-name">User</h3>
+                                <p id="prof-email-sub">user@example.com</p>
+                                <div class="profile-badges-row">
+                                    <span class="badge badge-safe" id="prof-status-badge">ACTIVE ACCOUNT</span>
+                                    <span class="badge" id="prof-role-badge">Student Account</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-hero-actions">
+                            <button type="button" class="saas-btn secondary-glass btn-sm" id="btn-prof-theme">🎨 Change Theme</button>
+                            <button type="button" class="topbar-auth-btn logout" id="btn-prof-logout">Sign Out</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats-row">
+                        <div class="card tel-stat-card">
+                            <span class="tel-lbl">Personal Scans</span>
+                            <span class="tel-val" id="prof-stat-scans">0</span>
+                        </div>
+                        <div class="card tel-stat-card safe">
+                            <span class="tel-lbl">Quizzes Passed</span>
+                            <span class="tel-val" id="prof-stat-quizzes">0</span>
+                        </div>
+                        <div class="card tel-stat-card">
+                            <span class="tel-lbl">Active Theme</span>
+                            <span class="tel-val" id="prof-stat-theme" style="font-size: 20px; text-transform: uppercase;">NAVY</span>
+                        </div>
+                    </div>
+
+                    <div class="card settings-card" id="session-info-card" style="margin-top: 20px;">
+                        <h3>🔐 Active Account &amp; Session Inspector</h3>
+                        <p class="settings-sub">Live metadata from <code>GET /api/auth/me</code> showing your current JWT session and local storage files:</p>
+                        <div class="session-details-grid" id="session-details-grid">
+                            <div class="session-detail-item"><span>User ID</span><strong id="sess-user-id">—</strong></div>
+                            <div class="session-detail-item"><span>Email</span><strong id="sess-email">—</strong></div>
+                            <div class="session-detail-item"><span>Username</span><strong id="sess-username">—</strong></div>
+                            <div class="session-detail-item"><span>Account Created (UTC)</span><strong id="sess-created-at">—</strong></div>
+                            <div class="session-detail-item"><span>Last Login (UTC)</span><strong id="sess-last-login">—</strong></div>
+                            <div class="session-detail-item"><span>Session Type</span><strong id="sess-type">Stateless HS256 JWT</strong></div>
+                            <div class="session-detail-item"><span>Token ID (jti)</span><strong id="sess-jti">—</strong></div>
+                            <div class="session-detail-item"><span>Session Expires (UTC)</span><strong id="sess-expires">—</strong></div>
+                            <div class="session-detail-item"><span>Storage Engine</span><strong id="sess-storage">Local JSON Flat Files</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SECURITY PLEDGE SECTION -->
+        <section class="saas-bento-section" id="sec-pledge">
+            <div class="section-header">
+                <span class="section-subtitle">SECURITY ARCHITECTURE</span>
+                <h2 class="section-title">Security &amp; Privacy Architecture</h2>
+                <p class="section-desc">CyberShield AI evaluates user submissions with server-side input/output guardrails, local JSON storage, and zero third-party analytics trackers.</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <div class="bento-icon">🔒</div>
+                    <h3>Server-Side PII Redaction</h3>
+                    <p>All inputs pass through server-side regex filters to redact SSNs, credit cards, passwords, email addresses, phone numbers, and API tokens before agent processing.</p>
+                    <div class="bento-tag">Automatic Input Scrubbing</div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon">🔑</div>
+                    <h3>PBKDF2 &amp; JWT Security</h3>
+                    <p>User passwords are salted and hashed using PBKDF2-HMAC-SHA256 (100,000 iterations), and sessions use HS256-signed 24-hour JWT tokens with server-side logout revocation.</p>
+                    <div class="bento-tag">Cryptographic Protection</div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon">🛡️</div>
+                    <h3>Per-Account Brute-Force Lockout</h3>
+                    <p>Failed login tracking protects accounts against brute-force password guessing, locking an account for 15 minutes after 5 consecutive failed login attempts.</p>
+                    <div class="bento-tag">Active Account Lockout</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESOURCES SECTION -->
+        <section class="saas-metrics-bar" id="resources-sec">
+            <div class="section-header">
+                <span class="section-subtitle">DOCUMENTATION &amp; ENDPOINTS</span>
+                <h2 class="section-title">Resources &amp; Technical Specifications</h2>
+                <p class="section-desc">Explore live OpenAPI documentation, multi-agent modules, and interactive security tools.</p>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <a href="/docs" target="_blank" rel="noopener noreferrer" class="saas-btn secondary-glass">Interactive API Docs (Swagger UI)</a>
+                </div>
+                <div class="metric-card">
+                    <a href="#app-workspace" class="saas-btn secondary-glass" data-tab-target="phishing">Threat Scanner Console</a>
+                </div>
+                <div class="metric-card">
+                    <a href="#hero-features" class="saas-btn secondary-glass">Multi-Agent &amp; FastMCP Architecture</a>
+                </div>
+                <div class="metric-card">
+                    <a href="#app-workspace" class="saas-btn secondary-glass" data-tab-target="simulator">Scam Simulator</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT MISSION SECTION -->
+        <section class="saas-bento-section" id="about-mission-sec">
+            <div class="section-header">
+                <span class="section-subtitle">ABOUT CYBERSHIELD AI</span>
+                <h2 class="section-title">Practical Defense for Digital Encounters</h2>
+                <p class="section-desc">CyberShield AI combines local FastMCP tools and rule-based threat heuristics with optional Google Gemini (gemini-2.0-flash) enhancement when an API key is configured, helping users recognize phishing, malicious URLs, and social engineering.</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="saas-footer enterprise-footer" id="main-footer">
+            <div class="footer-container">
+                <!-- Column 1: CyberShield AI Brand -->
+                <div class="footer-col brand-col">
+                    <div class="brand">
+                        <div class="shield-logo">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h2>CyberShield <span class="neon-text">AI</span></h2>
+                    </div>
+                    <p>Multi-agent cybersecurity analysis, URL auditing, scam simulation, and awareness training platform.</p>
+                    <div class="status-indicator">
+                        <span class="pulse-dot green"></span>
+                        <span>Version 1.1.0 &bull; Local FastAPI + FastMCP Server</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Platform -->
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#workspace-access-gate">Launch Workspace</a></li>
+                        <li><a href="#app-workspace" data-tab-target="phishing">Phishing Detection</a></li>
+                        <li><a href="#app-workspace" data-tab-target="url">URL Security</a></li>
+                        <li><a href="#app-workspace" data-tab-target="awareness">Cyber Awareness</a></li>
+                        <li><a href="#app-workspace" data-tab-target="simulator">Scam Simulator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/docs" target="_blank" rel="noopener noreferrer">Swagger API Docs (/docs)</a></li>
+                        <li><a href="#hero-features">5-Agent Architecture</a></li>
+                        <li><a href="#metrics-glance">Verified Metrics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Security & Project -->
+                <div class="footer-col">
+                    <h4>Project</h4>
+                    <ul>
+                        <li><a href="#about-sec">About CyberShield AI</a></li>
+                        <li><a href="#security-by-design">Security by Design</a></li>
+                        <li><a href="#sec-pledge">Privacy &amp; Auth Controls</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 CyberShield AI (v1.1.0). Built with Python FastAPI, FastMCP, Pydantic, and optional Google Gemini API integration.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Human In The Loop Modal Trigger Simulation -->
+    <div class="modal-backdrop hidden" id="hitl-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#ff3366" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <h3>Security Clearance Required</h3>
+            </div>
+            <div class="modal-body">
+                <p id="hitl-prompt-text">The domain has a suspicious TLD. Proceed with deep analysis?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary-btn" id="btn-hitl-cancel">Block Scan</button>
+                <button class="modal-btn primary-btn" id="btn-hitl-confirm">Allow Scan</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Authentication Modal System -->
+    <div class="modal-backdrop hidden" id="auth-modal">
+        <div class="auth-modal-card">
+            <button class="auth-close-btn" id="btn-auth-close" title="Close Modal">&times;</button>
+            
+            <div class="auth-modal-header">
+                <div class="shield-logo auth-logo">
+                    <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h2 id="auth-header-title">CyberShield <span class="neon-text">AI</span></h2>
+                <p id="auth-header-subtitle">Autonomous Cybersecurity Advisor & Threat Guard</p>
+            </div>
+
+            <!-- VIEW 1: LOGIN VIEW -->
+            <div class="auth-view" id="auth-view-login">
+                <h3>Welcome Back</h3>
+                <p class="auth-view-desc">Log in to access personalized threat telemetry and security progress.</p>
+                
+                <form class="auth-form" id="form-login" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="login-email">Email or Username</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <input type="text" id="login-email" placeholder="name@example.com or username" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="login-password">Password</label>
+                            <a href="#" class="auth-link-sm" id="link-goto-forgot">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+                            <button type="button" class="pwd-toggle-btn" id="btn-toggle-login-pwd" title="Toggle password visibility">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="login-remember" checked>
+                            <span class="checkmark"></span>
+                            Remember me on this browser
+                        </label>
+                    </div>
+
+                    <div class="form-error-msg hidden" id="login-error-msg"></div>
+
+                    <button type="submit" class="auth-submit-btn" id="btn-login-submit">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <button class="auth-btn-secondary" id="btn-login-guest">Continue as Guest</button>
+
+                <div class="auth-footer-text">
+                    Don't have an account? <a href="#" id="link-goto-register">Create Account</a>
+                </div>
+            </div>
+
+            <!-- VIEW 2: SIGN UP VIEW -->
+            <div class="auth-view hidden" id="auth-view-register">
+                <h3>Create Account</h3>
+                <p class="auth-view-desc">Get started with AI-driven cybersecurity protection.</p>
+                
+                <form class="auth-form" id="form-register" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <input type="text" id="reg-name" placeholder="Jane Doe" required autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <input type="email" id="reg-email" placeholder="student@university.edu" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-username">Username (Optional)</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+                            <input type="text" id="reg-username" placeholder="your_username" autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <input type="password" id="reg-password" placeholder="Create a strong password" required autocomplete="new-password">
+                            <button type="button" class="pwd-toggle-btn" id="btn-toggle-reg-pwd" title="Toggle password visibility">👁️</button>
+                        </div>
+                        
+                        <div class="pwd-strength-container">
+                            <div class="pwd-strength-meter">
+                                <div class="pwd-strength-bar" id="reg-pwd-bar"></div>
+                            </div>
+                            <span class="pwd-strength-label" id="reg-pwd-label">Password Strength</span>
+                        </div>
+
+                        <div class="pwd-rules-checklist" id="reg-pwd-checklist">
+                            <div class="rule-item" id="rule-len"><span class="rule-icon">✕</span> 8+ Characters</div>
+                            <div class="rule-item" id="rule-upper"><span class="rule-icon">✕</span> Uppercase Letter (A-Z)</div>
+                            <div class="rule-item" id="rule-lower"><span class="rule-icon">✕</span> Lowercase Letter (a-z)</div>
+                            <div class="rule-item" id="rule-num"><span class="rule-icon">✕</span> Number (0-9)</div>
+                            <div class="rule-item" id="rule-spec"><span class="rule-icon">✕</span> Special Character (@$!%*?&)</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <input type="password" id="reg-confirm-password" placeholder="Re-enter your password" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div class="form-options-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="reg-terms" required>
+                            <span class="checkmark"></span>
+                            I agree to the Terms & Privacy Policy
+                        </label>
+                    </div>
+
+                    <div class="form-error-msg hidden" id="reg-error-msg"></div>
+
+                    <button type="submit" class="auth-submit-btn" id="btn-reg-submit">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </form>
+
+                <div class="auth-footer-text">
+                    Already have an account? <a href="#" id="link-goto-login">Sign In</a>
+                </div>
+            </div>
+
+            <!-- VIEW 3: FORGOT PASSWORD VIEW -->
+            <div class="auth-view hidden" id="auth-view-forgot">
+                <h3>Forgot Password?</h3>
+                <p class="auth-view-desc">Enter your email address to receive password reset instructions.</p>
+                
+                <form class="auth-form" id="form-forgot" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="forgot-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <input type="email" id="forgot-email" placeholder="name@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-success-box hidden" id="forgot-success-msg"></div>
+                    <div class="form-error-msg hidden" id="forgot-error-msg"></div>
+
+                    <button type="submit" class="auth-submit-btn" id="btn-forgot-submit">
+                        <span class="btn-text">Send Reset Code</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+
+                    <button type="button" class="auth-btn-secondary hidden" id="btn-goto-reset" style="margin-top: 10px;">
+                        Proceed to Enter Reset Code →
+                    </button>
+                </form>
+
+                <div class="auth-footer-text">
+                    Already have a reset code? <a href="#" id="link-forgot-goto-reset">Reset Password</a><br>
+                    Remember your password? <a href="#" id="link-forgot-back-login">Back to Sign In</a>
+                </div>
+            </div>
+
+            <!-- VIEW 4: RESET PASSWORD VIEW -->
+            <div class="auth-view hidden" id="auth-view-reset">
+                <h3>Reset Password</h3>
+                <p class="auth-view-desc">Enter your email, reset code, and new password below.</p>
+                
+                <form class="auth-form" id="form-reset" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="reset-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="reset-email" placeholder="name@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reset-code">Reset Code / Token</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="reset-code" placeholder="Paste your reset token" required autocomplete="one-time-code">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reset-new-password">New Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="reset-new-password" placeholder="Enter new password" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div class="form-error-msg hidden" id="reset-error-msg"></div>
+
+                    <button type="submit" class="auth-submit-btn" id="btn-reset-submit">
+                        <span class="btn-text">Reset Password</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </form>
+
+                <div class="auth-footer-text">
+                    <a href="#" id="link-reset-back-login">Back to Sign In</a>
+                </div>
+            </div>
+
+            <!-- VIEW 5: ACCOUNT CREATED SUCCESS VIEW -->
+            <div class="auth-view hidden" id="auth-view-success-created">
+                <div class="auth-success-badge">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--primary-neon)" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3>Account Created Successfully!</h3>
+                <p class="auth-view-desc">Welcome to CyberShield AI. Your account is active and ready for threat protection.</p>
+                
+                <button class="auth-submit-btn" id="btn-success-goto-dash">Proceed to Dashboard</button>
+            </div>
+
+            <!-- VIEW 6: EMAIL VERIFIED SUCCESS VIEW -->
+            <div class="auth-view hidden" id="auth-view-success-verify">
+                <div class="auth-success-badge">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--secondary-neon)" stroke-width="2.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                </div>
+                <h3>Email Verified</h3>
+                <p class="auth-view-desc">Your email address has been verified successfully.</p>
+                
+                <button class="auth-submit-btn" id="btn-verify-goto-login">Sign In Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js?v=4.5"></script>
+</body>
+</html>

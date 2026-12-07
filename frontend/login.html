@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CyberShield AI</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ffcc' stroke-width='2.5'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link rel="stylesheet" href="style.css?v=4.5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, var(--glow-color) 0%, transparent 60%);
+        }
+
+        .auth-page-container {
+            width: 440px;
+            max-width: 90vw;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--glow-color);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            animation: authPageFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes authPageFade {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .auth-brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .auth-brand-header .shield-logo {
+            display: inline-flex;
+            color: var(--primary-neon);
+            background: rgba(0, 255, 204, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .auth-brand-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .auth-brand-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .guest-link-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-page-container">
+        <div class="auth-brand-header">
+            <div class="shield-logo">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2.5" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+            <h1>CyberShield <span class="neon-text">AI</span></h1>
+            <p>Welcome Back • Sign In to your account</p>
+        </div>
+
+        <form class="auth-form" id="page-form-login" novalidate>
+            <div class="form-group">
+                <label for="page-login-email">Email or Username</label>
+                <div class="input-wrapper">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <input type="text" id="page-login-email" placeholder="name@example.com or username" required
+                        autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="page-login-password">Password</label>
+                    <a href="/#forgot" class="auth-link-sm" id="link-page-forgot">Forgot Password?</a>
+                </div>
+                <div class="input-wrapper">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="page-login-password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                    <button type="button" class="pwd-toggle-btn" id="btn-page-toggle-pwd"
+                        aria-label="Toggle password visibility" title="Toggle password visibility">👁️</button>
+                </div>
+            </div>
+
+            <div class="form-options-row">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="page-login-remember" checked>
+                    <span>Remember me</span>
+                </label>
+            </div>
+
+            <div class="form-error-msg hidden" id="page-login-error" role="alert"></div>
+
+            <button type="submit" class="auth-submit-btn" id="btn-page-login">
+                <span class="btn-text" id="btn-page-login-text">Sign In</span>
+                <span class="btn-spinner hidden" id="btn-page-login-spinner"></span>
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>OR</span>
+        </div>
+
+        <a href="/" class="auth-btn-secondary guest-link-btn" id="btn-page-guest">Continue as Guest</a>
+
+        <div class="auth-footer-text">
+            Don't have an account? <a href="/signup" id="link-page-signup">Create Account</a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const API_BASE = window.location.protocol === "file:" ? "http://localhost:8000" : "";
+            const AUTH_TOKEN_KEY = "cybershield_jwt_token";
+            const THEME_KEY = "cybershield_active_theme";
+
+            // Apply saved theme to both root and body
+            const savedTheme = localStorage.getItem(THEME_KEY) || "navy";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+            document.body.setAttribute("data-theme", savedTheme);
+
+            // Rewrite navigation links when opened via file://
+            if (window.location.protocol === "file:") {
+                document.getElementById("link-page-forgot").href = "http://localhost:8000/#forgot";
+                document.getElementById("link-page-signup").href = "http://localhost:8000/signup";
+                document.getElementById("btn-page-guest").href = "http://localhost:8000/";
+            }
+
+            // Password visibility toggle
+            const pwdInput = document.getElementById("page-login-password");
+            const toggleBtn = document.getElementById("btn-page-toggle-pwd");
+            toggleBtn.addEventListener("click", () => {
+                const isPwd = pwdInput.type === "password";
+                pwdInput.type = isPwd ? "text" : "password";
+                toggleBtn.textContent = isPwd ? "🙈" : "👁️";
+            });
+
+            // Mark guest sandbox active before navigating to dashboard
+            document.getElementById("btn-page-guest").addEventListener("click", () => {
+                sessionStorage.setItem("cybershield_guest_sandbox", "true");
+            });
+
+            // Redirect immediately if user already has a valid active JWT session
+            const existingToken = localStorage.getItem(AUTH_TOKEN_KEY) || sessionStorage.getItem(AUTH_TOKEN_KEY);
+            if (existingToken && window.location.protocol !== "file:") {
+                fetch(`${API_BASE}/api/auth/me`, {
+                    headers: { "Authorization": `Bearer ${existingToken}` }
+                })
+                    .then((res) => res.json())
+                    .then((data) => {
+                        if (data && data.authenticated) {
+                            window.location.href = "/";
+                        }
+                    })
+                    .catch(() => { });
+            }
+
+            // Login Form Submit Handler
+            const form = document.getElementById("page-form-login");
+            const emailInput = document.getElementById("page-login-email");
+            const rememberCheckbox = document.getElementById("page-login-remember");
+            const errorEl = document.getElementById("page-login-error");
+            const submitBtn = document.getElementById("btn-page-login");
+            const btnText = document.getElementById("btn-page-login-text");
+            const btnSpinner = document.getElementById("btn-page-login-spinner");
+
+            function showError(msg) {
+                errorEl.textContent = msg;
+                errorEl.classList.remove("hidden");
+            }
+
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                btnText.textContent = isLoading ? "Signing In..." : "Sign In";
+                btnSpinner.classList.toggle("hidden", !isLoading);
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const identifier = emailInput.value.trim();
+                const password = pwdInput.value;
+
+                if (!identifier || !password) {
+                    showError("Please enter both email/username and password.");
+                    return;
+                }
+
+                errorEl.classList.add("hidden");
+                setLoading(true);
+
+                try {
+                    const res = await fetch(`${API_BASE}/api/auth/login`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ login_identifier: identifier, password: password })
+                    });
+
+                    const rawText = await res.text();
+                    let data = {};
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (_) {
+                        data = { detail: `Unexpected server response (HTTP ${res.status}).` };
+                    }
+
+                    setLoading(false);
+
+                    if (res.ok && data.data && data.data.token) {
+                        if (rememberCheckbox.checked) {
+                            localStorage.setItem(AUTH_TOKEN_KEY, data.data.token);
+                            sessionStorage.removeItem(AUTH_TOKEN_KEY);
+                        } else {
+                            sessionStorage.setItem(AUTH_TOKEN_KEY, data.data.token);
+                            localStorage.removeItem(AUTH_TOKEN_KEY);
+                        }
+                        if (data.data.user && data.data.user.theme_preference) {
+                            localStorage.setItem(THEME_KEY, data.data.user.theme_preference);
+                        }
+                        window.location.href = API_BASE ? `${API_BASE}/` : "/";
+                    } else {
+                        showError(data.detail || data.message || "Incorrect email/username or password.");
+                    }
+                } catch (err) {
+                    setLoading(false);
+                    showError("Server connection error. Make sure CyberShield AI is running on http://localhost:8000.");
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
